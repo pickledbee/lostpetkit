@@ -195,21 +195,47 @@
 
   /* ---------- Tear-off tabs version ---------- */
   function tearoff(ctx, W, H, d, o) {
-    var top = Math.round(H * 0.79);
+    var top = Math.round(H * 0.73);
     var c = document.createElement("canvas"); c.width = W; c.height = top;
     flyer(c.getContext("2d"), W, top, d, o);
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.drawImage(c, 0, 0);
-    var n = 8, tw = W / n, L = t(d);
-    var label = (d.name || headline(d, true)) + "  " + ((d.showPhone && d.phone) ? d.phone : (d.address || ""));
-    ctx.strokeStyle = "#999"; ctx.setLineDash([10, 8]); ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, top + 4); ctx.lineTo(W, top + 4); ctx.stroke();
-    for (var i = 1; i < n; i++) { ctx.beginPath(); ctx.moveTo(i * tw, top + 4); ctx.lineTo(i * tw, H); ctx.stroke(); }
-    ctx.setLineDash([]);
+
+    var y0 = top + 18, n = 7, tw = W / n, maxLen = H - y0 - 44;
+    // what goes on each tab: name, phone, and the web address split so it never runs off the tab
+    var lines = [{ t: (d.mode === "found" ? headline(d, true) : (d.name || headline(d, true))).toUpperCase(), s: 32, w: "900", c: d.mode === "found" ? TEAL : CORAL }];
+    if (d.showPhone && d.phone) lines.push({ t: d.phone, s: 30, w: "900", c: INK });
+    if (d.address) {
+      font(ctx, 22, "700");
+      if (ctx.measureText(d.address).width <= maxLen) lines.push({ t: d.address, s: 22, w: "700", c: NAVY });
+      else {
+        var cut = d.address.lastIndexOf("/");
+        lines.push({ t: d.address.slice(0, cut + 1), s: 22, w: "600", c: NAVY });
+        lines.push({ t: d.address.slice(cut + 1), s: 28, w: "900", c: NAVY });
+      }
+    }
+    lines.forEach(function (l) { l.size = LPK.fit(ctx, l.t, maxLen, l.s, 13, l.w); });
+    var total = lines.reduce(function (s, l) { return s + l.size * 1.18; }, 0);
+
+    // cut lines
+    ctx.strokeStyle = "#9aa5b1"; ctx.lineWidth = 2; ctx.setLineDash([12, 9]);
+    ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(W, y0);
+    for (var i = 1; i < n; i++) { ctx.moveTo(i * tw, y0); ctx.lineTo(i * tw, H); }
+    ctx.stroke(); ctx.setLineDash([]);
+    // little "tear here" label
+    ctx.fillStyle = "#9aa5b1"; font(ctx, 18, "700"); ctx.textAlign = "right";
+    ctx.fillText(d.lang === "es" ? "CORTE Y LLEVE" : "TEAR ONE OFF", W - 14, y0 - 6);
+
     for (var j = 0; j < n; j++) {
-      ctx.save(); ctx.translate(j * tw + tw / 2, H - 16); ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = INK; ctx.textAlign = "left";
-      var size = LPK.fit(ctx, label, H - top - 40, 30, 14, "800");
-      font(ctx, size, "800"); ctx.fillText(label, 0, 10);
+      ctx.save();
+      ctx.translate(j * tw + tw / 2, (y0 + H) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center";
+      var yy = -total / 2;
+      lines.forEach(function (l) {
+        yy += l.size * 0.95;
+        font(ctx, l.size, l.w); ctx.fillStyle = l.c; ctx.fillText(l.t, 0, yy);
+        yy += l.size * 0.23;
+      });
       ctx.restore();
     }
   }
