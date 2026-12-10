@@ -10,7 +10,7 @@ window.LPK_CONFIG = {
 
   // When you buy a domain, type it here (example: "LostPetKit.com").
   // Leave it empty to use the GitHub address automatically.
-  DISPLAY_DOMAIN: "",
+  DISPLAY_DOMAIN: "BringPetHome.com",
 
   SITE_NAME: "Lost Pet Kit",
 
