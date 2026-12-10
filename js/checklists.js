@@ -42,26 +42,34 @@
   }
 
   function postText(d, url) {
-    var n = d.name || "", sum = (window.LPKFlyers ? LPKFlyers.summary(d) : "");
+    var n = d.name || "", w = petWord(d), sum = (window.LPKFlyers ? LPKFlyers.summary(d) : "");
     var date = d.date ? LPK.niceDate(d.date) : "";
-    var contact = [];
-    if (d.showPhone && d.phone) contact.push("call or text " + d.phone);
-    if (url) contact.push("report a sighting at " + url);
+    var about = [sum, d.description].filter(Boolean).join(". ").replace(/\.\./g, ".");
+    var out = [];
     if (d.mode === "found") {
-      return "FOUND " + petWord(d).toUpperCase() + (d.city ? " in " + d.city : "") + "\n\n" +
-        [sum, d.description].filter(Boolean).join(". ") + "\n" +
-        "Found near: " + (d.lastSeen || "") + (date ? " on " + date : "") + "\n\n" +
-        "If this is your pet, please " + (contact.join(" or ") || "message me") + ". Be ready to describe a marking or show photos.\n\n" +
-        "Please share so we can get this " + petWord(d) + " home!";
+      out.push("\uD83D\uDC3E FOUND " + w.toUpperCase() + (d.city ? " in " + d.city : "") + " \uD83D\uDC3E", "");
+      if (about) out.push(about, "");
+      if (d.lastSeen) out.push("\uD83D\uDCCD Found near: " + d.lastSeen);
+      if (date) out.push("\uD83D\uDCC5 Found on: " + date);
+      out.push("");
+      out.push("Is this your " + w + "? Be ready to describe a marking or show photos.");
+      if (d.showPhone && d.phone) out.push("\uD83D\uDCDE Call or text: " + d.phone);
+      if (url) out.push("\uD83D\uDD17 Contact the finder: " + url);
+      out.push("", "Please share so this " + w + " can get home! \u2764\uFE0F");
+      return out.join("\n");
     }
-    return "MISSING " + petWord(d).toUpperCase() + (d.city ? " in " + d.city : "") + ": " + n.toUpperCase() + "\n\n" +
-      [sum, d.description].filter(Boolean).join(". ") + "\n" +
-      "Last seen: " + (d.lastSeen || "") + (date ? " on " + date : "") + "\n" +
-      (d.meds ? "Needs daily medication.\n" : "") +
-      (d.reward ? "Reward: " + d.reward + "\n" : "") +
-      (d.species === "dog" ? "Please don't chase. " : "") +
-      "If you see " + (n || "this " + petWord(d)) + ", please " + (contact.join(" or ") || "contact me") + ".\n\n" +
-      "Please share. Every share helps bring " + (n || "them") + " home!";
+    out.push("\uD83D\uDEA8 MISSING " + w.toUpperCase() + (d.city ? " in " + d.city : "") + (n ? ": " + n.toUpperCase() : "") + " \uD83D\uDEA8", "");
+    if (about) out.push(about, "");
+    if (d.lastSeen) out.push("\uD83D\uDCCD Last seen: " + d.lastSeen);
+    if (date) out.push("\uD83D\uDCC5 Missing since: " + date);
+    if (d.reward) out.push("\uD83D\uDCB0 Reward: " + d.reward);
+    if (d.meds) out.push("\uD83D\uDC8A Needs daily medication");
+    out.push("");
+    if (d.species === "dog") out.push("\u26A0\uFE0F Please don't chase. Stay still and " + ((d.showPhone && d.phone) ? "call or text right away." : "report the sighting right away."));
+    if (d.showPhone && d.phone) out.push("\uD83D\uDCDE Call or text: " + d.phone);
+    if (url) out.push("\uD83D\uDD17 Report a sighting: " + url);
+    out.push("", "Please share! Every share helps bring " + (n || "them") + " home. \u2764\uFE0F");
+    return out.join("\n");
   }
 
   function helpText(d, url) {

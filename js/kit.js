@@ -125,6 +125,7 @@
       scared: on("scared"), indoor: on("indoor"), medical: on("medical"), meds: on("meds"), newArea: on("newArea"), weather: val("weather") || "mild",
       lang: "en"
     };
+    if (/^\s*(\$?\s*0+([.,]0+)?|none|no|n\/?a|-)\s*$/i.test(d.reward)) d.reward = "";
     if (!state.photo) return fail("Please add a photo. It's the most important part of the flyer.");
     if (lost && !d.name) return fail("Please add your pet's name.");
     if (!d.lastSeen) return fail(lost ? "Please add where your pet was last seen (cross streets or a landmark)." : "Please add where you found the pet.");
@@ -191,9 +192,9 @@
       '<p class="small muted">Post flyers at eye level at intersections and on bulletin boards where it\'s allowed. Please don\'t put them in mailboxes. U.S. law doesn\'t allow anything without postage in a mailbox.</p></div>';
 
     // social
-    h += '<div class="card"><h2 style="margin-top:0">2. Post online</h2><div class="grid2"><div><img id="socialImg" class="social-prev" alt="Social media image">' +
+    h += '<div class="card"><h2 style="margin-top:0">2. Post online</h2><p class="muted">Download the picture, copy the text, and post both together.</p><div class="social-grid"><div><img id="socialImg" class="social-prev" alt="Social media image">' +
       '<div class="btnrow"><button class="btn teal" id="dlSocial">Download image</button>' + (navigator.share ? '<button class="btn ghost" id="shareBtn">Share</button>' : "") + "</div></div>" +
-      '<div><label for="post">Post text (copy and paste)</label><textarea id="post" class="copybox" rows="10"></textarea><div class="btnrow"><button class="btn sm" data-copy="post">Copy text</button>' +
+      '<div><label for="post">Post text</label><textarea id="post" class="copybox" rows="14"></textarea><div class="btnrow"><button class="btn sm" data-copy="post">Copy text</button>' +
       (url ? '<a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">Share page on Facebook</a>' : "") +
       '</div><p class="small muted">Post on Nextdoor, local Facebook lost pet groups, and the free services in section 4.</p></div></div></div>';
 

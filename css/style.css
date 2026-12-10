@@ -50,6 +50,7 @@ p{margin:0 0 1em}
 /* cards, boxes */
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin:18px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid2>*,.grid3>*{min-width:0}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .callout{border-left:6px solid var(--teal);background:var(--mint);padding:14px 18px;border-radius:8px;margin:16px 0}
 .callout.warn{border-color:var(--coral);background:var(--rose)}
@@ -108,7 +109,11 @@ fieldset{border:0;padding:0;margin:0}
 .flyer-opt b{display:block;color:var(--navy)}
 .flyer-opt span{display:block;font-size:.82rem;color:var(--gray);margin-bottom:8px}
 .copybox{width:100%;min-height:130px;font-size:.95rem}
-.social-prev{max-width:420px;border-radius:12px;border:1px solid var(--line)}
+.social-prev{display:block;width:100%;max-width:460px;height:auto;border-radius:14px;box-shadow:0 6px 22px rgba(31,58,95,.18)}
+.social-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+.social-grid .copybox{min-height:330px;line-height:1.5;background:#fbfcfd}
+.social-grid label{margin-top:0}
+@media (max-width:820px){.social-grid{grid-template-columns:minmax(0,1fr)}.social-prev{margin:0 auto}}
 .contact-list{list-style:none;padding:0;margin:0}
 .contact-list li{border-bottom:1px solid #eef1f4;padding:10px 0}
 .contact-list b{color:var(--navy)}

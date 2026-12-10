@@ -49,20 +49,29 @@
   }
   function font(ctx, size, weight) { ctx.font = (weight || "700") + " " + size + "px " + FONT; }
 
-  /* Draw a photo to fill a box (crop to fit). bw = black and white. */
+  /* Draw a photo in a box WITHOUT cutting off the pet: the whole photo is shown,
+     and the empty space is filled with a soft blurred copy (white for ink saver). */
   function photo(ctx, img, x, y, w, h, bw) {
     ctx.save();
-    ctx.fillStyle = "#eef2f6"; ctx.fillRect(x, y, w, h);
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.fillStyle = bw ? "#fff" : "#eef2f6"; ctx.fillRect(x, y, w, h);
     if (img) {
-      var r = Math.max(w / img.width, h / img.height);
-      var sw = w / r, sh = h / r, sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
-      // keep faces: bias crop slightly toward the top
-      sy = Math.max(0, sy * 0.6);
       var src = bw ? grayCopy(img) : img;
-      ctx.drawImage(src, sx, sy, sw, sh, x, y, w, h);
+      // show the whole pet, allowing only a small trim at the edges
+      var fit = Math.min(Math.max(w / img.width, h / img.height), Math.min(w / img.width, h / img.height) * 1.2);
+      var dw = img.width * fit, dh = img.height * fit;
+      if (!bw && (dw < w - 2 || dh < h - 2)) {
+        // soft background in the photo's own average color
+        var one = document.createElement("canvas"); one.width = one.height = 1;
+        var oc = one.getContext("2d"); oc.drawImage(src, 0, 0, 1, 1);
+        var px = oc.getImageData(0, 0, 1, 1).data;
+        ctx.fillStyle = "rgb(" + px[0] + "," + px[1] + "," + px[2] + ")"; ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.fillRect(x, y, w, h);
+      }
+      ctx.drawImage(src, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
     }
-    ctx.lineWidth = 4; ctx.strokeStyle = bw ? "#000" : NAVY; ctx.strokeRect(x, y, w, h);
     ctx.restore();
+    ctx.save(); ctx.lineWidth = 4; ctx.strokeStyle = bw ? "#000" : NAVY; ctx.strokeRect(x, y, w, h); ctx.restore();
   }
   var grayCache = new WeakMap();
   function grayCopy(img) {
@@ -252,22 +261,57 @@
 
   /* ---------- Square social media image ---------- */
   function social(ctx, S, d) {
-    var L = t(d), accent = d.mode === "found" ? TEAL : CORAL;
+    var L = t(d), accent = d.mode === "found" ? TEAL : CORAL, M = 44;
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S);
-    ctx.fillStyle = accent; ctx.fillRect(0, 0, S, 150);
-    var h = headline(d) + (d.city ? " • " + d.city.toUpperCase() : "");
-    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; font(ctx, LPK.fit(ctx, h, S - 80, 84, 30, "900"), "900"); ctx.fillText(h, S / 2, 105);
-    photo(ctx, d.photo, 40, 175, S - 80, 560, false);
-    ctx.fillStyle = NAVY; ctx.fillRect(0, 760, S, S - 760);
-    var y = 830;
-    ctx.fillStyle = "#fff";
+    // header band
+    var bandH = d.city ? 172 : 140;
+    ctx.fillStyle = accent; ctx.fillRect(0, 0, S, bandH);
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+    font(ctx, LPK.fit(ctx, headline(d), S - M * 2, 104, 40, "900"), "900");
+    ctx.fillText(headline(d), S / 2, 104);
+    if (d.city) {
+      var city = d.city.toUpperCase();
+      font(ctx, LPK.fit(ctx, city, S - M * 2, 46, 20, "800"), "800");
+      ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fillText(city, S / 2, 152);
+    }
+    // bottom panel lines (measured first)
+    var lines = [];
     var title = d.mode === "found" ? L.isYours : (d.name || "").toUpperCase();
-    font(ctx, LPK.fit(ctx, title, S - 80, 76, 30, "900"), "900"); ctx.fillText(title, S / 2, y); y += 56;
-    var ls = (d.mode === "found" ? L.foundNear : L.lastSeen) + ": " + (d.lastSeen || "");
-    ctx.fillStyle = "#dfe8f2"; font(ctx, LPK.fit(ctx, ls, S - 80, 38, 20, "600"), "600"); ctx.fillText(ls, S / 2, y); y += 56;
-    var cs = contactLines(d), cl = cs.map(function (c) { return c.value; }).join("   |   ");
-    ctx.fillStyle = "#F4A261"; font(ctx, LPK.fit(ctx, cl, S - 80, 46, 20, "900"), "900"); ctx.fillText(cl, S / 2, y + 10);
-    ctx.fillStyle = "#9fb3c8"; font(ctx, 22, "500"); ctx.fillText("Free kit: " + LPK.displayDomain(), S / 2, S - 22);
+    if (title) lines.push({ t: title, s: 78, w: "900", c: "#fff", gap: 8 });
+    var sum = summary(d);
+    if (sum) lines.push({ t: sum, s: 38, w: "700", c: "#dfe8f2", gap: 6 });
+    if (d.lastSeen) lines.push({ t: (d.mode === "found" ? L.foundNear : L.lastSeen) + ": " + d.lastSeen, s: 36, w: "600", c: "#dfe8f2", gap: 12 });
+    if (d.reward && d.mode !== "found") lines.push({ t: L.reward + ": " + d.reward, s: 40, w: "900", c: INK, pill: "#F4A261", gap: 18 });
+    contactLines(d).forEach(function (c) { lines.push({ t: c.value, s: 50, w: "900", c: "#F4A261", gap: 8 }); });
+    var panelH = 0;
+    lines.forEach(function (l) { panelH += l.s * 1.08 + l.gap + (l.pill ? 18 : 0); });
+    panelH += 92;                                   // padding + credit line
+    var panelY = S - panelH;
+    // photo fills the space between band and panel
+    var py = bandH + 20, ph = panelY - py - 20;
+    photo(ctx, d.photo, M, py, S - M * 2, ph, false);
+    // panel
+    ctx.fillStyle = NAVY; ctx.fillRect(0, panelY, S, panelH);
+    var y = panelY + 26;
+    lines.forEach(function (l) {
+      var size = LPK.fit(ctx, l.t, S - M * 2 - (l.pill ? 60 : 0), l.s, 18, l.w);
+      font(ctx, size, l.w);
+      if (l.pill) {
+        var w = ctx.measureText(l.t).width + 60, h = size + 20;
+        ctx.fillStyle = l.pill; roundRect(ctx, S / 2 - w / 2, y, w, h, h / 2); ctx.fill();
+        ctx.fillStyle = l.c; ctx.textBaseline = "middle"; ctx.fillText(l.t, S / 2, y + h / 2 + 2); ctx.textBaseline = "alphabetic";
+        y += h + l.gap;
+      } else {
+        ctx.fillStyle = l.c; ctx.fillText(l.t, S / 2, y + size * 0.85); y += size * 1.08 + l.gap;
+      }
+    });
+    ctx.fillStyle = "#9fb3c8"; font(ctx, 24, "600");
+    var share = (d.lang === "es" ? "Por favor comparta  \u2022  Kit gratis: " : "Please share  \u2022  Free kit: ") + LPK.displayDomain();
+    font(ctx, LPK.fit(ctx, share, S - M * 2, 26, 16, "600"), "600"); ctx.fillText(share, S / 2, S - 32);
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
   /* ---------- Public API ---------- */
