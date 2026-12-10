@@ -161,3 +161,16 @@ pre{background:#0f1f33;color:#e6edf5;padding:14px;border-radius:10px;overflow:au
 @media print{
   .site-head,.site-foot,.promise-bar,.noprint{display:none!important}
 }
+
+/* homepage puppy photos beside the headline */
+.hero-top{display:flex;align-items:center;justify-content:center;gap:34px;margin-bottom:8px}
+.hero-text{flex:1 1 auto;max-width:560px}
+.hero-text .lead{margin-bottom:.6em}
+.hero-pet{flex:0 0 auto;width:190px;height:190px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 26px rgba(31,58,95,.22)}
+.hero-pet.left{transform:rotate(-5deg);outline:4px solid var(--coral);outline-offset:-2px}
+.hero-pet.right{transform:rotate(5deg);outline:4px solid var(--teal);outline-offset:-2px}
+@media (max-width:860px){
+  .hero-top{flex-wrap:wrap;gap:18px}
+  .hero-text{order:3;flex-basis:100%}
+  .hero-pet{width:130px;height:130px;border-width:4px}
+}
