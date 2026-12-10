@@ -186,6 +186,6 @@ pre{background:#0f1f33;color:#e6edf5;padding:14px;border-radius:10px;overflow:au
 .video-modal{position:fixed;inset:0;background:rgba(10,20,35,.82);display:flex;align-items:center;justify-content:center;z-index:1000;padding:18px}
 .video-box{position:relative;width:min(1000px,100%,calc((100vh - 120px) * 1.777))}
 .video-frame{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .video-close{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:30px;line-height:44px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .video-close:hover{background:var(--sand)}
