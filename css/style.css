@@ -199,3 +199,12 @@ pre{background:#0f1f33;color:#e6edf5;padding:14px;border-radius:10px;overflow:au
 .share-app{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .share-app img{width:150px;border-radius:10px;box-shadow:var(--shadow)}
 @media (max-width:560px){.share-app{grid-template-columns:1fr}.share-app img{width:180px}}
+
+/* pet birthday reminder promo (calm pages only) */
+.promo-card{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#FFF4E6,#FDECE7);border:2px solid #F4C7B8;border-radius:16px;padding:18px 20px;margin:24px 0}
+.promo-icon{font-size:44px;line-height:1;flex:0 0 auto}
+.promo-text{flex:1 1 auto}
+.promo-text b{display:block;color:var(--navy);font-size:1.12rem;margin-bottom:3px}
+.promo-text span{color:var(--ink);font-size:.95rem}
+.promo-btn{flex:0 0 auto;white-space:nowrap}
+@media (max-width:640px){.promo-card{flex-wrap:wrap;text-align:center;justify-content:center}.promo-btn{width:100%}}

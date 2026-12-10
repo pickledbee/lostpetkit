@@ -84,7 +84,8 @@
       '<div class="field"><label>Add a "home again" photo <span class="opt">(optional)</span></label><input type="file" id="afterPhoto" accept="image/*"></div>' +
       '<div class="field"><label for="thanks">Thank-you line</label><input type="text" id="thanks" maxlength="70" value="' + esc(p.foundMessage ? p.foundMessage.slice(0, 70) : "Thank you for sharing and searching!") + '"></div>' +
       '<canvas id="reunion" width="1080" height="1080" class="social-prev" style="width:100%;max-width:460px"></canvas>' +
-      '<div class="btnrow"><button class="btn teal" id="dlReunion">Download picture</button>' + (navigator.share ? '<button class="btn ghost" id="shReunion">Share</button>' : "") + "</div></div>";
+      '<div class="btnrow"><button class="btn teal" id="dlReunion">Download picture</button>' + (navigator.share ? '<button class="btn ghost" id="shReunion">Share</button>' : "") + "</div></div>" +
+      LPK.promoBirthday("reunion-owner", "Celebrate " + (p.name || "your pet") + " every year", "Never miss " + (p.name ? p.name + "'s" : "your pet's") + " birthday or Gotcha Day again. Get a free reminder a week ahead, with gift ideas and fun ways to celebrate.");
   }
   function bindReunion(p) {
     draw(p);

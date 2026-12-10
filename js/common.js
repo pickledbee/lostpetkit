@@ -167,6 +167,13 @@
     return "https://www.amazon.com/s?k=" + encodeURIComponent(search) + "&tag=" + encodeURIComponent(C.AMAZON_TAG || "");
   };
 
+  /* Friendly link to free pet birthday reminders (only on calm pages, never on emergency kits) */
+  LPK.promoBirthday = function (camp, head, body) {
+    var u = "https://weekaheadgifts.com/pet-birthday-reminders.html?utm_source=bringpethome&utm_medium=referral&utm_campaign=" + encodeURIComponent(camp);
+    return '<div class="promo-card"><div class="promo-icon" aria-hidden="true">&#127874;</div><div class="promo-text"><b>' + LPK.esc(head) + "</b><span>" + LPK.esc(body) +
+      '</span></div><a class="btn coral promo-btn" href="' + u + '" target="_blank" rel="noopener">Set up free reminders</a></div>';
+  };
+
   LPK.daysBetween = function (a, b) { return Math.max(0, Math.round((b - a) / 86400000)); };
   LPK.niceDate = function (iso) {
     if (!iso) return "";

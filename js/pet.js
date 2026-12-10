@@ -26,7 +26,8 @@
     if (p.status === "found") {
       h += '<div class="pet-banner home">' + (lost ? esc(p.name || "This pet") + " is home safe!" : "Reunited with their family!") + "</div>";
       if (p.photoUrl) h += '<img class="pet-photo" src="' + esc(p.photoUrl) + '" alt="' + esc(p.name || word) + '" onerror="this.src=\'' + esc(p.photoUrl2 || "") + '\'">';
-      h += '<div class="card center"><h2>Thank you for helping!</h2>' + (p.foundMessage ? "<p>" + esc(p.foundMessage) + "</p>" : "") + '<p class="muted">Every share and every sighting helps. A lost pet owner should never have to pay, and thanks to people like you, they don\'t have to search alone.</p><a class="btn coral" href="prepare.html">Check how prepared your own pet is</a></div>';
+      h += '<div class="card center"><h2>Thank you for helping!</h2>' + (p.foundMessage ? "<p>" + esc(p.foundMessage) + "</p>" : "") + '<p class="muted">Every share and every sighting helps. A lost pet owner should never have to pay, and thanks to people like you, they don\'t have to search alone.</p><a class="btn coral" href="prepare.html">Check how prepared your own pet is</a></div>' +
+        LPK.promoBirthday("reunion-page", "Celebrate every year together", "Never miss your pet's birthday or Gotcha Day. Get a free reminder a week ahead, with gift ideas and fun ways to celebrate.");
       box.innerHTML = h; return;
     }
     h += '<div class="pet-banner ' + (lost ? "lost" : "found") + '">' + (lost ? "MISSING " + word.toUpperCase() + (p.name ? ": " + esc(p.name.toUpperCase()) : "") : "FOUND " + word.toUpperCase() + ": IS THIS YOUR PET?") + "</div>";
