@@ -2,6 +2,13 @@
 (function () {
   var $ = LPK.$, esc = LPK.esc;
   var NAVY = "#1F3A5F", CORAL = "#E76F51", TEAL = "#2A9D8F";
+  // Built-in styles, so the panel looks right even if an old stylesheet is cached
+  (function () {
+    if (document.getElementById("lpk-share-css")) return;
+    var s = document.createElement("style"); s.id = "lpk-share-css";
+    s.textContent = "/* video pop-up */ .video-modal{position:fixed;inset:0;background:rgba(10,20,35,.82);display:flex;align-items:center;justify-content:center;z-index:1000;padding:18px} .video-box{position:relative;width:min(1000px,100%,calc((100vh - 120px) * 1.777))} .video-frame{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)} .video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000} .video-close{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:30px;line-height:44px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)} .video-close:hover{background:var(--sand)}  /* share-your-score panel */ .share-box{position:relative;background:#fff;border-radius:16px;padding:26px;width:min(640px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)} .share-box .share-x{top:12px;right:12px;width:40px;height:40px;line-height:40px;font-size:26px;box-shadow:none;background:#f1f5f9} .share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px} .share-btn{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit;padding:8px} .share-btn:hover{filter:brightness(1.08);transform:translateY(-1px)} .share-app{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px} .share-app img{width:150px;border-radius:10px;box-shadow:var(--shadow)} @media (max-width:560px){.share-app{grid-template-columns:1fr}.share-app img{width:180px}} ";
+    document.head.appendChild(s);
+  })();
 
   // Always share the real public address (bringpethome.com), even when testing elsewhere
   function base() { var d = LPK.cfg.DISPLAY_DOMAIN; return d ? "https://" + d.toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "") : LPK.siteUrl(); }
