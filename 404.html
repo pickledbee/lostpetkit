@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lost Pet Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script>
+(function(){
+  var p = location.pathname, base = "";
+  if (location.hostname.endsWith("github.io")) { var seg = p.split("/")[1]; base = seg ? "/" + seg : ""; p = p.slice(base.length); }
+  var slug = p.replace(/^\/+|\/+$/g, "").toLowerCase();
+  if (/^[a-z0-9][a-z0-9-]{2,40}$/.test(slug) && slug.indexOf(".") < 0) location.replace(base + "/pet.html?id=" + encodeURIComponent(slug));
+  else document.addEventListener("DOMContentLoaded", function(){ document.getElementById("nf").style.display = "block"; var h = document.getElementById("home"); h.href = base + "/index.html"; });
+})();
+</script></head><body style="font-family:Helvetica,Arial,sans-serif;text-align:center;padding:60px 20px">
+<div id="nf" style="display:none"><h1>Page not found</h1><p>Check the address on the flyer and try again.</p><p><a id="home" href="/">Go to Lost Pet Kit</a></p></div>
+</body></html>

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /manage.html
+Disallow: /shelter.html
+Sitemap: https://pickledbee.github.io/lostpetkit/sitemap.xml
