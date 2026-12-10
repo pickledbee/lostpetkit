@@ -46,10 +46,7 @@
     }
     $$("#score input").forEach(function (c) { c.addEventListener("change", update); });
     $("#resetScore").onclick = function () { $$("#score input").forEach(function (c) { c.checked = false; }); update(); };
-    $("#shareScore").onclick = function () {
-      var txt = "My pet scored " + $("#num").textContent + "/100 on the free Pet Safety Score. How prepared is yours? " + LPK.siteUrl() + "/prepare.html";
-      if (navigator.share) navigator.share({ text: txt }).catch(function () {}); else LPK.copy(txt, this);
-    };
+    $("#shareScore").onclick = function () { window.LPKShareScore.open(+$("#num").textContent || 0); };
     update();
   }
 
