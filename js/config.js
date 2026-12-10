@@ -6,7 +6,7 @@ window.LPK_CONFIG = {
   // Paste your Apps Script Web App URL between the quotes (it ends in /exec).
   // Until you do, the site still works: flyers, posts, checklists and contacts
   // all run in the browser. Only shareable pet pages and sighting reports need it.
-  API_URL: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+  API_URL: "https://script.google.com/macros/s/AKfycbwwJHReYwscYqdR0IDHUwTZgcQ2YYboht9yR_wIw8o7uMp4tpk-Ie2xSTW6AeCgAvz7EQ/exec",
 
   // When you buy a domain, type it here (example: "LostPetKit.com").
   // Leave it empty to use the GitHub address automatically.

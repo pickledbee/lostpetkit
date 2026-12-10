@@ -15,7 +15,7 @@
 var SPREADSHEET_ID = "1yIiedKGE9co5f8vcoxdwqsGoSzN1EfTJw1sqzEYUgIM";
 var SITE_URL = "https://pickledbee.github.io/lostpetkit";   // change when you buy a domain (no slash at the end)
 var DISPLAY_DOMAIN = "";                                      // e.g. "LostPetKit.com" (empty = use SITE_URL)
-var WEBAPP_URL = "";                                          // paste your /exec Web app URL here after deploying
+var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwwJHReYwscYqdR0IDHUwTZgcQ2YYboht9yR_wIw8o7uMp4tpk-Ie2xSTW6AeCgAvz7EQ/exec";                                          // paste your /exec Web app URL here after deploying
 var ADMIN_EMAIL = "";                                         // empty = your own Google account email
 var SITE_NAME = "Lost Pet Kit";
 var LISTING_DAYS = 60;      // pet pages stay live this long (owners can renew)
