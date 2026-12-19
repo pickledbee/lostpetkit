@@ -30,6 +30,7 @@ var HEADERS = {
   Sightings: ["id", "slug", "created", "when", "where", "details", "name", "contact", "status", "flags", "vid"],
   Reports: ["slug", "created", "vid", "reason"],
   Reminders: ["email", "pet", "created", "lastSent", "token", "active"],
+  Stories: ["id", "created", "status", "petName", "species", "town", "story", "name", "email"],
   Log: ["time", "type", "detail"]
 };
 
@@ -49,6 +50,7 @@ function doGet(e) {
     if (p.admin) return adminAction_(p);
     if (p.unsub) return unsubscribe_(p.unsub);
     if (p.action === "get") return json_(getListing_(p.id));
+    if (p.action === "stories") return json_(getStories_());
     return json_({ ok: true, service: SITE_NAME });
   } catch (err) {
     log_("error", "doGet: " + err);
@@ -71,6 +73,7 @@ function doPost(e) {
       case "mdelete": return json_(manageDelete_(b));
       case "remind": return json_(addReminder_(b));
       case "contact": return json_(contact_(b));
+      case "story": return json_(addStory_(b));
       default: return json_({ ok: false, error: "Unknown request." });
     }
   } catch (err) {
@@ -332,7 +335,7 @@ function unsubscribe_(tok) {
 function adminAction_(p) {
   var key = PropertiesService.getScriptProperties().getProperty("ADMIN_KEY");
   if (!key || p.key !== key) return html_("Not allowed", "This link isn't valid.");
-  var label = { approve: "Approve and publish this listing", remove: "Remove this listing", keep: "Keep this listing", fwd: "Forward this message to the owner", discard: "Discard this message" }[p["do"]];
+  var label = { approve: "Approve and publish this listing", remove: "Remove this listing", keep: "Keep this listing", fwd: "Forward this message to the owner", discard: "Discard this message", publish: "Publish this Home Safe story", reject: "Do not publish this story" }[p["do"]];
   if (!label) return html_("Unknown action", "");
   if (p.confirm !== "1") {
     var url = webUrl_() + "?admin=1&key=" + encodeURIComponent(p.key) + "&do=" + encodeURIComponent(p["do"]) + "&type=" + encodeURIComponent(p.type) + "&id=" + encodeURIComponent(p.id) + "&confirm=1";
@@ -356,7 +359,43 @@ function adminAction_(p) {
     else update_("Sightings", S, { status: "discarded" });
     return html_("Done", "Message updated.");
   }
+  if (p.type === "story") {
+    var St = find_("Stories", "id", p.id);
+    if (!St) return html_("Not found", "");
+    update_("Stories", St, { status: p["do"] === "publish" ? "published" : "rejected" });
+    CacheService.getScriptCache().remove("stories");
+    return html_("Done", p["do"] === "publish" ? "The story is now on the Home Safe wall." : "The story will not be published.");
+  }
   return html_("Unknown item", "");
+}
+
+// ===================== HOME SAFE STORIES =====================
+// Families send a short reunion story. Nothing is public until you tap Publish in the alert email.
+function addStory_(b) {
+  if (clip_(b.website, 50)) return { ok: true };
+  var email = clip_(b.email, 100), story = clip_(b.story, 900), petName = clip_(b.petName, 30);
+  if (!petName || story.length < 30) throw new UserError("Please add your pet's name and a few sentences about how they came home.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new UserError("Please enter a valid email address. It is never shown.");
+  if (!rate_("st:" + email.toLowerCase(), 2, 86400) || !rate_("global:story", 20, 3600)) throw new UserError("Thanks! We already have your story.");
+  var rec = { id: "s" + Date.now().toString(36) + Math.floor(Math.random() * 1000), created: now_(), status: "waiting", petName: petName,
+    species: ["dog", "cat"].indexOf(b.species) >= 0 ? b.species : "other", town: clip_(b.town, 40), story: story, name: clip_(b.name, 30), email: email };
+  var flags = riskFlags_([rec.story, rec.town, rec.name, rec.petName].join(" "), true);
+  append_("Stories", rec);
+  alertAdmin_("New Home Safe story: " + petName, (flags.length ? p_("<b style='color:#E76F51'>Warning: " + esc_(flags.join(", ")) + "</b>") : "") +
+    p_("<b>" + esc_(petName) + "</b> (" + esc_(rec.species) + ") from " + esc_(rec.town || "no town given") + "<br>Shared by: " + esc_(rec.name || "first name not given") + " &lt;" + esc_(email) + "&gt;") +
+    "<div style='background:#f6f8fa;padding:12px 16px'>" + esc_(story) + "</div>" +
+    actions_([["Publish it", "publish", "story", rec.id], ["Don't publish", "reject", "story", rec.id]]), email);
+  return { ok: true };
+}
+function getStories_() {
+  var c = CacheService.getScriptCache(), hit = c.get("stories");
+  if (hit) return JSON.parse(hit);
+  var list = rows_("Stories").filter(function (r) { return r.status === "published"; }).reverse().slice(0, 60).map(function (r) {
+    return { petName: r.petName, species: r.species, town: r.town, story: r.story, name: r.name, date: dateStr_(r.created) };
+  });
+  var out = { ok: true, stories: list };
+  c.put("stories", JSON.stringify(out), 600);
+  return out;
 }
 
 // ===================== DAILY JOB (runs every morning) =====================
