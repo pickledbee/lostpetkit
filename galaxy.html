@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LGEGB922LB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LGEGB922LB');</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T4XTGHRZ');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pet Galaxy: a star map of helpful pet websites | Lost Pet Kit</title>
+<meta name="description" content="Explore a galaxy of helpful pet websites. Every star is a site for dogs, cats, birds, fish, reptiles, small pets, horses or farm animals. Filter by lost pets, adoption, vets and more.">
+<meta property="og:title" content="The Pet Galaxy: a star map of helpful pet websites | Lost Pet Kit">
+<meta property="og:description" content="Explore a galaxy of helpful pet websites. Every star is a site for dogs, cats, birds, fish, reptiles, small pets, horses or farm animals. Filter by lost pets, adoption, vets and more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23E76F51'%3E%3Cellipse cx='32' cy='42' rx='14' ry='11'/%3E%3Ccircle cx='15' cy='28' r='6'/%3E%3Ccircle cx='25' cy='18' r='6'/%3E%3Ccircle cx='39' cy='18' r='6'/%3E%3Ccircle cx='49' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=202612191200">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4XTGHRZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E76F51"><ellipse cx="32" cy="42" rx="14" ry="11"/><circle cx="15" cy="28" r="6"/><circle cx="25" cy="18" r="6"/><circle cx="39" cy="18" r="6"/><circle cx="49" cy="28" r="6"/></g></svg><span>Lost Pet Kit</span></a>
+<nav class="nav" aria-label="Main"><a href="lost.html">I Lost a Pet</a><a href="found.html">I Found a Pet</a><a href="prepare.html">Be Prepared</a><a href="guides.html">Guides</a><a href="partners.html">For Shelters</a></nav>
+</div></header>
+<div class="promise-bar">A lost pet owner should never have to pay. No fees. No sign-ups.</div>
+<style>
+.pg-wrap{background:radial-gradient(ellipse at 50% 30%,#1a2b4d 0%,#0b1326 55%,#050913 100%);color:#e8eef7;padding:26px 0 30px}
+.pg-wrap h1{color:#fff;font-size:2.3rem;margin:0 0 .2em;text-align:center}
+.pg-wrap .pg-lead{color:#b9c7da;text-align:center;max-width:640px;margin:0 auto 18px;font-size:1.08rem}
+.pg-tools{max-width:1180px;margin:0 auto;padding:0 14px}
+.pg-search{display:flex;gap:8px;margin-bottom:10px}
+.pg-search input{flex:1;font-size:1.05rem;padding:13px 16px;border-radius:12px;border:1px solid #33476b;background:#0f1a33;color:#fff;outline:none}
+.pg-search input:focus{border-color:#E76F51;box-shadow:0 0 0 3px rgba(231,111,81,.25)}
+.pg-search button{border:0;border-radius:12px;padding:0 16px;font-weight:700;font-size:.95rem;background:#22355a;color:#fff;cursor:pointer}
+.pg-row{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}
+.pg-row .pg-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8ea3c0;align-self:center;margin-right:4px;min-width:66px}
+.chip{border:1px solid #33476b;background:#111d38;color:#dbe5f2;border-radius:999px;padding:7px 13px;font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.1}
+.chip:hover{border-color:#6f86ab}
+.chip .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.chip.on{background:#E76F51;border-color:#E76F51;color:#fff}
+.chip.on .dot{box-shadow:0 0 0 2px #fff}
+.pg-stage{position:relative;max-width:1180px;margin:12px auto 0;height:72vh;min-height:440px;max-height:820px;border-radius:18px;overflow:hidden;border:1px solid #24375a;background:#040810;touch-action:none;user-select:none;-webkit-user-select:none}
+.pg-stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.pg-stage canvas.dragging{cursor:grabbing}
+.pg-zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.pg-zoom button{width:44px;height:44px;border-radius:12px;border:1px solid #3a5078;background:rgba(15,26,51,.88);color:#fff;font-size:1.4rem;font-weight:700;cursor:pointer}
+.pg-zoom button.txt{font-size:.72rem;letter-spacing:.04em}
+.pg-hint{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(10,18,36,.82);border:1px solid #2c4068;color:#c9d6e8;border-radius:10px;padding:8px 12px;font-size:.85rem;max-width:calc(100% - 90px);transition:opacity .6s}
+.pg-count{position:absolute;left:12px;top:12px;z-index:3;background:rgba(10,18,36,.82);border:1px solid #2c4068;color:#fff;border-radius:10px;padding:7px 12px;font-size:.88rem;font-weight:700}
+.pg-card{position:absolute;z-index:4;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:rgba(12,21,42,.96);border:1px solid #3c5480;border-radius:16px;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:none}
+.pg-card.show{display:block;animation:pgpop .25s ease-out}
+@keyframes pgpop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.pg-card h3{color:#fff;margin:0 26px 4px 0;font-size:1.2rem}
+.pg-card .dom{display:block;color:#8fb3d9;font-size:.85rem;margin-bottom:8px;word-break:break-all}
+.pg-card p{color:#d5deeb;margin:0 0 10px;font-size:.97rem}
+.pg-card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pg-card .tag{font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 9px;background:#1c2c4d;color:#cfe0f5}
+.pg-card .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#9fb3c8;font-size:1.5rem;cursor:pointer;line-height:1}
+.pg-card .go{display:block;text-align:center;background:#E76F51;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px}
+.pg-card .go:hover{background:#cf5a3d}
+.pg-links{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.pg-links a{position:absolute;pointer-events:auto;border-radius:8px;display:none}
+.pg-links a:hover,.pg-links a:focus{outline:2px solid #E76F51;outline-offset:1px}
+.pg-list{max-width:1180px;margin:18px auto 0;padding:0 14px}
+.pg-list h2{color:#fff;font-size:1.3rem;margin:0 0 10px}
+.pg-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pg-item{background:#0f1a33;border:1px solid #24375a;border-radius:12px;padding:11px 13px;text-align:left;color:#e8eef7;display:flex;flex-direction:column}
+.pg-item:hover{border-color:#E76F51}
+.pg-item a.nm{display:flex;align-items:center;gap:8px;color:#fff;font-size:1rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(231,111,81,.7);text-underline-offset:3px}
+.pg-item a.nm:hover{color:#ffb39e}
+.pg-item .url{color:#7fb0e0;font-size:.8rem;margin-top:4px;word-break:break-all}
+.pg-item .find{align-self:flex-start;margin-top:8px;background:none;border:1px solid #33476b;color:#c9d6e8;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.pg-item .find:hover{border-color:#E76F51;color:#fff}
+.pg-item .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.pg-item span{display:block;color:#aebdd2;font-size:.86rem;margin-top:3px;line-height:1.35}
+.pg-empty{color:#b9c7da;padding:10px 0}
+.pg-more{margin-top:12px}
+.pg-note{max-width:1180px;margin:18px auto 0;padding:0 14px;color:#8ea3c0;font-size:.85rem}
+.pg-note a{color:#fff}
+@media (max-width:600px){.pg-wrap h1{font-size:1.8rem}.pg-wrap .pg-lead{font-size:.98rem}.pg-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.pg-row .chip{flex:none}.pg-row .pg-label{min-width:44px}.pg-stage{height:64vh;border-radius:0;border-left:0;border-right:0}}
+</style>
+
+<section class="pg-wrap">
+<h1>The Pet Galaxy</h1>
+<p class="pg-lead">Every star is a helpful pet website. Drag to explore and zoom in to read each star. Tap any name to go straight to that website. Use the filters to light up just the stars you need.</p>
+
+<div class="pg-tools">
+  <div class="pg-search">
+    <input id="pgSearch" type="search" placeholder="Try: lost cat, bunny vet, poison, adopt a horse..." aria-label="Search pet websites" autocomplete="off">
+    <button id="pgClear" type="button">Clear all</button>
+  </div>
+  <div class="pg-row" id="pgPets"><span class="pg-label">Pet</span></div>
+  <div class="pg-row" id="pgCats"><span class="pg-label">Need</span></div>
+</div>
+
+<div class="pg-stage" id="pgStage">
+  <canvas id="pgCanvas" aria-label="Pet Galaxy star map. A searchable list of the same websites is below the map."></canvas>
+  <div class="pg-links" id="pgLinks"></div>
+  <div class="pg-count" id="pgCount"></div>
+  <div class="pg-zoom">
+    <button type="button" id="pgIn" aria-label="Zoom in">+</button>
+    <button type="button" id="pgOut" aria-label="Zoom out">&minus;</button>
+    <button type="button" id="pgHome" class="txt" aria-label="Show the whole galaxy">ALL</button>
+  </div>
+  <div class="pg-hint" id="pgHint">Drag to fly around. Scroll or pinch to zoom. Tap a name to visit the website.</div>
+  <div class="pg-card" id="pgCard" role="dialog" aria-live="polite">
+    <button class="x" type="button" id="pgCardX" aria-label="Close">&times;</button>
+    <h3 id="pgCName"></h3>
+    <a class="dom" id="pgCDom" href="#" target="_blank" rel="noopener noreferrer"></a>
+    <p id="pgCDesc"></p>
+    <div class="tags" id="pgCTags"></div>
+    <a class="go" id="pgCGo" href="#" target="_blank" rel="noopener noreferrer">Visit this website</a>
+  </div>
+</div>
+
+<div class="pg-list">
+  <h2 id="pgListTitle">All websites in the galaxy</h2>
+  <div class="pg-items" id="pgItems"></div>
+  <div class="pg-more"><button type="button" class="btn sm ghost" id="pgMore" style="display:none">Show more</button></div>
+</div>
+
+<p class="pg-note">These are independent websites run by other people and groups. Lost Pet Kit is not paid to list them, and we are not responsible for what they say or sell. For a lost or found pet emergency, start with our <a href="lost.html">free lost pet kit</a> or <a href="found.html">found pet kit</a>. Know a great pet website that belongs in the galaxy? <a href="about.html">Tell us about it</a>.</p>
+</section>
+
+<script>
+(function(){
+/* ===== THE STARS =====
+   Each line: [name, web address, short purpose, pets, needs, size]
+   pets:  all dog cat bird fish reptile small horse farm
+   needs: lost adopt health emergency training care breeds loss travel sitters money community shop
+   size:  1 normal, 2 bright, 3 brightest
+   To add a website, copy any line, change it, and keep the comma at the end. */
+var SITES = [
+["Lost Pet Kit","index.html","Our free emergency kit for lost and found pets: flyers, posts, shelter contacts and a checklist in about a minute.","all","lost emergency",3],
+["Petfinder","https://www.petfinder.com","Search adoptable pets from thousands of shelters and rescues across North America.","all","adopt",3],
+["Adopt a Pet","https://www.adoptapet.com","Find adoptable pets near you, or rehome your own pet safely.","all","adopt",2],
+["Best Friends Animal Society","https://bestfriends.org","National rescue group working to save shelter pets, with adoption, fostering and pet care help.","all","adopt",2],
+["The Shelter Pet Project","https://theshelterpetproject.org","Explains why adopting from a shelter is a great choice and helps you search near you.","all","adopt",1],
+["Rescue Me","https://www.rescueme.org","Free listings of pets needing homes, sorted by animal type and state.","all","adopt",1],
+["Get Your Pet","https://getyourpet.com","Lets families who must give up a pet rehome it directly to a new family.","dog cat","adopt",1],
+["Maddie's Fund","https://www.maddiesfund.org","Shelter and foster resources, including tips for fostering pets at home.","dog cat","adopt",1],
+["ASPCA","https://www.aspca.org","Pet care advice, adoption information and animal welfare resources.","all","care adopt",3],
+["ASPCA Animal Poison Control","https://www.aspca.org/pet-care/animal-poison-control","24/7 poison hotline plus lists of plants and foods that are toxic to pets.","all","emergency",3],
+["Pet Poison Helpline","https://www.petpoisonhelpline.com","24/7 poison help for dogs and cats, with a searchable poison list.","dog cat","emergency",2],
+["Humane World for Animals","https://www.humaneworld.org","National animal protection group (formerly the Humane Society of the U.S.) with pet care tips.","all","care",2],
+["American Humane","https://www.americanhumane.org","Animal welfare group with pet care and safety resources.","all","care",1],
+["Ready.gov Pets","https://www.ready.gov/pets","Government guide to making a disaster plan and go-kit for your pets.","all","emergency",2],
+["Animal Help Now","https://www.ahnow.org","Find help fast for injured, sick or orphaned wild animals near you.","all","emergency lost",1],
+["FDA Pet Food Recalls","https://www.fda.gov/animal-veterinary/safety-health/recalls-withdrawals","Official list of pet food and pet product recalls.","all","emergency care",1],
+["PawBoost","https://www.pawboost.com","Post a lost or found pet alert that gets shared with your local community.","all","lost",2],
+["AAHA Microchip Lookup","https://www.petmicrochiplookup.org","Type in a microchip number to see which registry it belongs to.","all","lost",2],
+["Missing Pet Partnership","https://www.missingpetpartnership.org","Research-based tips for finding lost dogs and cats.","all","lost",1],
+["Helping Lost Pets","https://www.helpinglostpets.com","Free lost and found pet map with alerts for your area.","all","lost",1],
+["Pet FBI","https://petfbi.org","Free lost and found pet listings searchable by location.","all","lost",1],
+["AKC Reunite","https://www.akcreunite.org","Microchip enrollment and lost pet recovery service.","dog cat","lost",1],
+["PetMD","https://www.petmd.com","Vet-reviewed articles on symptoms, conditions and everyday pet health.","all","health",2],
+["VCA Know Your Pet","https://vcahospitals.com/know-your-pet","Hundreds of plain-language pet health articles written by veterinarians.","all","health",1],
+["Merck Vet Manual for Pet Owners","https://www.merckvetmanual.com/pet-owners","Trusted reference on pet diseases and care, written for owners.","all","health",1],
+["AVMA Pet Owners","https://www.avma.org/resources-tools/pet-owners","The national vet association's guides for pet owners.","all","health",1],
+["AAHA","https://www.aaha.org","Find an accredited veterinary hospital near you.","all","health",1],
+["Morris Animal Foundation","https://www.morrisanimalfoundation.org","Funds research to improve the health of pets and wildlife.","all","health",1],
+["Vetster","https://vetster.com","Video visits with licensed veterinarians.","all","health",1],
+["Pets and Parasites","https://petsandparasites.org","Facts about fleas, ticks, heartworm and other parasites, with local risk maps.","dog cat","health",1],
+["American Heartworm Society","https://www.heartwormsociety.org","How heartworm spreads and how to protect your dog or cat.","dog cat","health",1],
+["VOHC Dental Products","https://vohc.org","List of pet dental products proven to reduce plaque and tartar.","dog cat","health",1],
+["Vet Behaviorists (ACVB)","https://www.dacvb.org","Find a board-certified veterinary behaviorist for serious behavior problems.","dog cat","training health",1],
+["Fear Free Happy Homes","https://www.fearfreehappyhomes.com","Ways to lower your pet's fear and stress at home and at the vet.","dog cat","care training",1],
+["Petfoodology (Tufts)","https://vetnutrition.tufts.edu","Pet nutrition advice from veterinary nutritionists.","dog cat","care",1],
+["The Spruce Pets","https://www.thesprucepets.com","Easy care guides for many kinds of pets.","all","care",1],
+["Indoor Pet Initiative","https://indoorpet.osu.edu","Ohio State vet school tips for happy, enriched indoor cats and dogs.","cat dog","care",1],
+["IAABC","https://iaabc.org","Find a certified animal behavior consultant for many species.","all","training",1],
+["Pet Sitters International","https://www.petsit.com","Find a professional pet sitter near you.","all","sitters",1],
+["Rover","https://www.rover.com","Book pet sitters, boarding and dog walkers in your neighborhood.","dog cat","sitters",2],
+["Wag!","https://wagwalking.com","On-demand dog walking and pet sitting.","dog","sitters",1],
+["TrustedHousesitters","https://www.trustedhousesitters.com","House sitters care for your pets in exchange for a free stay.","dog cat","sitters travel",1],
+["USDA Pet Travel","https://www.aphis.usda.gov/pet-travel","Official rules for taking pets to other countries and back.","all","travel",1],
+["RedRover Relief","https://redrover.org","Financial help for urgent vet care when money is tight.","dog cat","money",2],
+["The Pet Fund","https://thepetfund.com","Helps owners pay for non-urgent but needed vet care.","all","money",1],
+["Waggle","https://waggle.org","Crowdfunding for pet medical bills, paid straight to the vet.","dog cat","money",1],
+["NAPHIA","https://naphia.org","Pet insurance industry group explaining how pet insurance works.","dog cat","money",1],
+["Lap of Love","https://www.lapoflove.com","In-home hospice and end-of-life care, plus free pet loss support groups.","dog cat","loss",2],
+["Association for Pet Loss and Bereavement","https://www.aplb.org","Free chat rooms and resources for grieving pet owners.","all","loss",1],
+["Rainbows Bridge","https://www.rainbowsbridge.com","Create a memorial page and find support after losing a pet.","all","loss",1],
+["Chewy","https://www.chewy.com","Online store for pet food, supplies and pharmacy.","all","shop",1],
+["Petco","https://www.petco.com","Pet supplies, grooming and vet services.","all","shop",1],
+["PetSmart","https://www.petsmart.com","Pet supplies, grooming, training classes and adoption events.","all","shop",1],
+
+["American Kennel Club","https://www.akc.org","Dog breed guides, training tips, registration and dog events.","dog","breeds training",3],
+["United Kennel Club","https://www.ukcdogs.com","Dog registry with breed standards and family-friendly dog sports.","dog","breeds",1],
+["Orthopedic Foundation for Animals","https://ofa.org","Health testing database for hips, elbows and more, useful when choosing a puppy.","dog","health breeds",1],
+["AKC Canine Health Foundation","https://www.akcchf.org","Dog health research and easy articles on common dog diseases.","dog","health",1],
+["Whole Dog Journal","https://www.whole-dog-journal.com","In-depth dog care, food and training articles.","dog","care training",1],
+["Dogster","https://www.dogster.com","Dog care, health and behavior articles.","dog","care",1],
+["Dog Food Advisor","https://www.dogfoodadvisor.com","Dog food reviews, ratings and recall alerts.","dog","care",1],
+["Karen Pryor Clicker Training","https://www.clickertraining.com","Learn positive clicker training for dogs and other pets.","dog","training",1],
+["CCPDT","https://www.ccpdt.org","Find an independently certified dog trainer.","dog","training",1],
+["APDT","https://apdt.com","Association of Professional Dog Trainers with a trainer search.","dog","training",1],
+["Assistance Dogs International","https://assistancedogsinternational.org","Find accredited service and assistance dog programs.","dog","training",1],
+["Canine Companions","https://canine.org","Provides expertly trained service dogs free of charge.","dog","training",1],
+["Guide Dogs for the Blind","https://www.guidedogs.com","Free guide dogs for people who are blind or have low vision.","dog","training",1],
+["Grey Muzzle","https://www.greymuzzle.org","Grants that help senior dogs in shelters and rescues.","dog","adopt money",1],
+["Greyhound Pets of America","https://www.greyhoundpets.org","Adopt a retired racing greyhound.","dog","adopt",1],
+["BringFido","https://www.bringfido.com","Find dog-friendly hotels, restaurants, beaches and activities.","dog","travel",2],
+
+["Cat Fanciers' Association","https://cfa.org","Cat breed profiles and the world's largest pedigreed cat registry.","cat","breeds",2],
+["TICA","https://tica.org","The International Cat Association: breeds, shows and registration.","cat","breeds",1],
+["International Cat Care","https://icatcare.org","Expert advice on cat health, behavior and welfare.","cat","care health",2],
+["Cat Friendly Homes","https://catfriendly.com","Cat vets' guide to cat health and finding a cat-friendly vet.","cat","health care",1],
+["Cornell Feline Health Center","https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center","Cat health articles and videos from Cornell's vet school.","cat","health",1],
+["EveryCat Health Foundation","https://everycat.org","Funds cat health research and shares cat health information.","cat","health",1],
+["Alley Cat Allies","https://www.alleycat.org","Help for community and outdoor cats, including trap-neuter-return.","cat","adopt lost",1],
+["Kitten Lady","https://www.kittenlady.org","How to care for and save orphaned newborn kittens.","cat","care adopt",1],
+["National Kitten Coalition","https://www.kittencoalition.org","Kitten care training and resources.","cat","care",1],
+["Catster","https://www.catster.com","Cat care, health and behavior articles.","cat","care",1],
+["Jackson Galaxy","https://www.jacksongalaxy.com","Cat behavior tips from the well-known cat behaviorist.","cat","training",1],
+
+["Association of Avian Veterinarians","https://www.aav.org","Find a bird vet and learn about pet bird health.","bird","health",2],
+["World Parrot Trust","https://www.parrots.org","Parrot care, species information and conservation.","bird","care",1],
+["Lafeber Pet Birds","https://lafeber.com/pet-birds","Free bird care articles on diet, behavior and health.","bird","care health",1],
+["BirdTricks","https://birdtricks.com","Training and behavior help for parrots and pet birds.","bird","training",1],
+["Avian Avenue","https://www.avianavenue.com","Friendly forum for parrot and pet bird owners.","bird","community",1],
+["Talk Budgies","https://www.talkbudgies.com","Forum for budgie (parakeet) owners.","bird","community",1],
+
+["FishLore","https://www.fishlore.com","Beginner aquarium guides and a large fishkeeping forum.","fish","care community",2],
+["Aquarium Co-Op","https://www.aquariumcoop.com","Easy fishkeeping videos and guides, plus supplies.","fish","care shop",1],
+["Seriously Fish","https://www.seriouslyfish.com","Detailed profiles of freshwater fish species.","fish","care",1],
+["Reef2Reef","https://www.reef2reef.com","Huge community for saltwater and reef aquariums.","fish","community",1],
+["The Planted Tank","https://www.plantedtank.net","Forum for aquariums with live plants.","fish","community",1],
+["LiveAquaria","https://www.liveaquaria.com","Fish, corals and aquarium supplies with care info.","fish","shop",1],
+["WetWebMedia","https://www.wetwebmedia.com","Large archive of aquarium questions and answers.","fish","care",1],
+["World Aquatic Vet Association","https://www.wavma.org","Find veterinarians who treat fish and aquatic pets.","fish","health",1],
+
+["ReptiFiles","https://reptifiles.com","Research-based care guides for popular reptiles.","reptile","care",2],
+["ARAV","https://arav.org","Find a reptile and amphibian veterinarian.","reptile","health",2],
+["Reptiles Magazine","https://reptilesmagazine.com","Care sheets and articles for reptile keepers.","reptile","care",1],
+["Melissa Kaplan's Herp Care","https://www.anapsid.org","Classic care library for reptiles and amphibians.","reptile","care",1],
+["Kingsnake.com","https://www.kingsnake.com","Long-running reptile community and classifieds.","reptile","community",1],
+["MorphMarket","https://www.morphmarket.com","Marketplace for reptiles from breeders.","reptile","shop",1],
+["Tortoise Forum","https://tortoiseforum.org","Community for tortoise and turtle owners.","reptile","community",1],
+["BeardedDragon.org","https://www.beardeddragon.org","Forum and care help for bearded dragon owners.","reptile","community",1],
+
+["House Rabbit Society","https://rabbit.org","Rabbit care, adoption and finding a rabbit-savvy vet.","small","care adopt",2],
+["MediRabbit","https://www.medirabbit.com","Detailed rabbit health and medicine information.","small","health",1],
+["Rabbit Welfare Association","https://rabbitwelfare.co.uk","UK charity with clear rabbit care guides.","small","care",1],
+["Binky Bunny","https://www.binkybunny.com","Friendly forum for rabbit owners.","small","community",1],
+["Guinea Lynx","https://www.guinealynx.info","Guinea pig health guide with a symptoms list.","small","health",1],
+["Guinea Pig Cages","https://www.guineapigcages.com","Housing ideas and a forum for guinea pig owners.","small","care community",1],
+["Hamster Hideout","https://www.hamsterhideout.com","Hamster care forum and guides.","small","community",1],
+["RatGuide","https://ratguide.com","Health and care guide for pet rats.","small","health",1],
+["American Ferret Association","https://www.ferret.org","Ferret care, health and shelters.","small","care breeds",1],
+["Exotic Mammal Vets (AEMV)","https://www.aemv.org","Find a vet for rabbits, ferrets and small mammals.","small","health",1],
+["Oxbow Animal Health","https://www.oxbowanimalhealth.com","Care guides and food for rabbits, guinea pigs and other small pets.","small","care shop",1],
+
+["TheHorse.com","https://thehorse.com","Horse health and care news from equine experts.","horse","health care",2],
+["AAEP Horse Health","https://aaep.org","Equine vets' association with horse owner guides and a vet finder.","horse","health",1],
+["NetPosse","https://www.netposse.com","Report and search for lost or stolen horses.","horse","lost",2],
+["My Right Horse","https://myrighthorse.org","Find adoptable horses from rescues and sanctuaries.","horse","adopt",1],
+["Thoroughbred Aftercare Alliance","https://thoroughbredaftercare.org","Find accredited homes and adoption for retired racehorses.","horse","adopt",1],
+["US Equestrian","https://www.usef.org","National horse sport group with competitions and education.","horse","breeds",1],
+["American Quarter Horse Association","https://www.aqha.com","Breed registry and events for Quarter Horses.","horse","breeds",1],
+["Horse Forum","https://www.horseforum.com","Large community for horse owners and riders.","horse","community",1],
+
+["BackYard Chickens","https://www.backyardchickens.com","Huge community and guides for raising backyard chickens.","farm","community care",2],
+["My Pet Chicken","https://www.mypetchicken.com","Chicken care guides, breed help and supplies.","farm","care shop",1],
+["The Chicken Chick","https://the-chicken-chick.com","Practical backyard chicken care articles.","farm","care",1],
+["American Dairy Goat Association","https://adga.org","Dairy goat breeds, registration and care.","farm","breeds",1],
+["Alpaca Owners Association","https://www.alpacainfo.com","Learn about raising and caring for alpacas.","farm","breeds care",1],
+["American Mini Pig Association","https://www.americanminipigassociation.com","Care and vet info for pet pigs.","farm","care",1],
+["The Livestock Conservancy","https://livestockconservancy.org","Protects rare heritage breeds of farm animals.","farm","breeds",1],
+["The Open Sanctuary Project","https://opensanctuary.org","Detailed care guides for chickens, goats, pigs and other farm animals.","farm","care",1]
+];
+
+var PETS = [
+ {id:"all",name:"All pets",color:"#FFE29A"},
+ {id:"dog",name:"Dogs",color:"#FF9F6B"},
+ {id:"cat",name:"Cats",color:"#8FD3FF"},
+ {id:"bird",name:"Birds",color:"#86F0A8"},
+ {id:"fish",name:"Fish",color:"#4FD8E8"},
+ {id:"reptile",name:"Reptiles",color:"#C9F26A"},
+ {id:"small",name:"Small pets",color:"#FFA8D6"},
+ {id:"horse",name:"Horses",color:"#E3AE74"},
+ {id:"farm",name:"Farm and backyard",color:"#D2A8FF"}
+];
+var NEEDS = [
+ {id:"lost",name:"Lost and found"},{id:"emergency",name:"Emergency"},{id:"adopt",name:"Adopt and rescue"},
+ {id:"health",name:"Health and vets"},{id:"care",name:"Care and food"},{id:"training",name:"Training"},
+ {id:"breeds",name:"Breeds and clubs"},{id:"sitters",name:"Sitters"},{id:"travel",name:"Travel"},
+ {id:"money",name:"Help paying"},{id:"loss",name:"Pet loss"},{id:"community",name:"Forums"},{id:"shop",name:"Supplies"}
+];
+var WORDS = {dog:"dog dogs puppy puppies canine pup",cat:"cat cats kitten kittens kitty feline",bird:"bird birds parrot parrots budgie parakeet cockatiel avian",
+ fish:"fish aquarium tank goldfish betta reef koi",reptile:"reptile reptiles snake lizard gecko turtle tortoise bearded dragon herp amphibian frog",
+ small:"small rabbit rabbits bunny bunnies guinea pig hamster rat rats ferret mouse mice chinchilla",horse:"horse horses pony ponies equine",
+ farm:"farm chicken chickens hen goat goats pig pigs alpaca sheep backyard duck",
+ lost:"lost missing found stray microchip chip runaway",emergency:"emergency poison toxic disaster urgent injured recall",
+ adopt:"adopt adoption rescue shelter foster rehome",health:"health vet veterinarian sick medical doctor",care:"care food feeding diet nutrition",
+ training:"training trainer behavior behaviour obedience service",breeds:"breed breeds club registry show",sitters:"sitter sitting walker walking boarding",
+ travel:"travel trip hotel vacation flying",money:"money pay paying bills cost financial insurance afford",loss:"loss grief death memorial hospice",
+ community:"forum forums community chat",shop:"shop store supplies buy"};
+var petById={},needById={};PETS.forEach(function(p){petById[p.id]=p});NEEDS.forEach(function(n){needById[n.id]=n});
+
+/* ===== Build stars ===== */
+var stars = SITES.map(function(s,i){
+  var pets=s[3].split(" "),needs=s[4].split(" ");
+  var hay=(s[0]+" "+s[2]+" "+s[1].replace(/https?:\/\/(www\.)?/,"")).toLowerCase();
+  pets.concat(needs).forEach(function(k){hay+=" "+(WORDS[k]||k)});
+  return {i:i,name:s[0],url:s[1],desc:s[2],pets:pets,needs:needs,size:s[5]||1,home:pets[0],hay:hay,x:0,y:0,ph:Math.random()*6.28,on:true};
+});
+/* place each pet type as its own glowing cluster; "all pets" is the core */
+var RING=1150, clusters={};
+PETS.forEach(function(p,k){
+  var list=stars.filter(function(s){return s.home===p.id});
+  list.sort(function(a,b){return b.size-a.size||a.needs[0].localeCompare(b.needs[0])});
+  var ang=k===0?0:(k-1)/(PETS.length-1)*Math.PI*2-Math.PI/2;
+  var cx=k===0?0:Math.cos(ang)*RING, cy=k===0?0:Math.sin(ang)*RING*0.82;
+  var R=Math.max(150,62*Math.sqrt(list.length)+40);
+  clusters[p.id]={x:cx,y:cy,r:R,color:p.color,name:p.name};
+  list.forEach(function(s,j){
+    var r=R*Math.sqrt((j+0.6)/list.length), t=j*2.39996+k*1.3+r*0.0045;
+    s.x=cx+Math.cos(t)*r; s.y=cy+Math.sin(t)*r;
+  });
+});
+
+/* ===== Canvas + camera ===== */
+var stage=document.getElementById("pgStage"),cv=document.getElementById("pgCanvas"),ctx=cv.getContext("2d");
+var W=0,H=0,DPR=1,cam={x:0,y:0,s:0.3},anim=null,hover=null,sel=null;
+var bg=[];for(var b=0;b<420;b++)bg.push({x:Math.random(),y:Math.random(),r:Math.random()*1.2+0.2,a:Math.random()*0.6+0.15,d:Math.random()*0.5+0.05});
+function resize(){var r=stage.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;}
+function toScreen(x,y){return [(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2]}
+function toWorld(x,y){return [(x-W/2)/cam.s+cam.x,(y-H/2)/cam.s+cam.y]}
+function minS(){return Math.min(W,H)/3300} var MAXS=4.5;
+function clampS(s){return Math.max(minS()*0.8,Math.min(MAXS,s))}
+
+var sprites={};
+function sprite(color){
+  if(sprites[color])return sprites[color];
+  var c=document.createElement("canvas");c.width=c.height=64;var g=c.getContext("2d");
+  var gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(0.12,color);gr.addColorStop(0.35,hexA(color,0.35));gr.addColorStop(1,hexA(color,0));
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return sprites[color]=c;
+}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+
+function fit(list,instant){
+  if(!list.length)list=stars;
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  list.forEach(function(s){x0=Math.min(x0,s.x);y0=Math.min(y0,s.y);x1=Math.max(x1,s.x);y1=Math.max(y1,s.y)});
+  var pad=list.length===1?0:160, s=Math.min(W/(x1-x0+pad*2),H/(y1-y0+pad*2));
+  if(list.length===1)s=2.8;
+  fly((x0+x1)/2,(y0+y1)/2,clampS(Math.min(s,3.2)),instant);
+}
+function fly(x,y,s,instant){
+  if(instant){cam.x=x;cam.y=y;cam.s=s;anim=null;return}
+  anim={fx:cam.x,fy:cam.y,fs:cam.s,tx:x,ty:y,ts:s,t0:performance.now(),d:850};
+}
+
+/* ===== Draw ===== */
+function wrapText(t,max,font){ctx.font=font;var w=t.split(" "),lines=[],cur="";
+  w.forEach(function(word){var test=cur?cur+" "+word:word;if(ctx.measureText(test).width>max&&cur){lines.push(cur);cur=word}else cur=test});
+  if(cur)lines.push(cur);if(lines.length>3){lines=lines.slice(0,3);lines[2]=lines[2].replace(/\s*\S*$/,"")+"..."}return lines}
+function draw(now){
+  if(anim){var k=Math.min(1,(now-anim.t0)/anim.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    var ls=Math.log(anim.fs)+(Math.log(anim.ts)-Math.log(anim.fs))*e;cam.s=Math.exp(ls);
+    cam.x=anim.fx+(anim.tx-anim.fx)*e;cam.y=anim.fy+(anim.ty-anim.fy)*e;if(k>=1)anim=null;}
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle="#040810";ctx.fillRect(0,0,W,H);
+  /* faraway dust */
+  bg.forEach(function(p){var x=((p.x*W-cam.x*cam.s*p.d*0.15)%W+W)%W,y=((p.y*H-cam.y*cam.s*p.d*0.15)%H+H)%H;
+    ctx.globalAlpha=p.a*(0.7+0.3*Math.sin(now/900+p.x*50));ctx.fillStyle="#cfd9ff";ctx.fillRect(x,y,p.r,p.r)});
+  ctx.globalAlpha=1;
+  /* nebula clouds */
+  ctx.globalCompositeOperation="lighter";
+  for(var id in clusters){var c=clusters[id],p=toScreen(c.x,c.y),r=c.r*cam.s*1.5;
+    var g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);var dim=petOn(id)?1:0.25;
+    g.addColorStop(0,hexA(c.color,0.20*dim));g.addColorStop(0.5,hexA(c.color,0.07*dim));g.addColorStop(1,hexA(c.color,0));
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r,0,6.283);ctx.fill();}
+  /* stars */
+  stars.forEach(function(s){var p=toScreen(s.x,s.y);if(p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>H+40)return;
+    var col=petById[s.home].color,tw=0.82+0.18*Math.sin(now/600+s.ph);
+    var base=(3+s.size*2.2)*Math.min(1.9,Math.max(0.55,Math.sqrt(cam.s)*1.15));
+    var sz=base*(s===hover||s===sel?1.7:1)*tw*5;
+    ctx.globalAlpha=s.on?1:0.12;ctx.drawImage(sprite(col),p[0]-sz/2,p[1]-sz/2,sz,sz);
+    if(s===sel){ctx.globalAlpha=1;ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p[0],p[1],base*1.9+3*Math.sin(now/250),0,6.283);ctx.stroke()}});
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+  /* cluster names when zoomed out */
+  var ca=Math.max(0,Math.min(1,(1.15-cam.s)/0.6));
+  if(ca>0)for(var id2 in clusters){var c2=clusters[id2],q=toScreen(c2.x,c2.y-c2.r-40);
+    ctx.globalAlpha=ca*(petOn(id2)?1:0.3);ctx.font="800 "+Math.max(13,Math.min(22,c2.r*cam.s*0.16))+"px system-ui,-apple-system,Segoe UI,sans-serif";
+    ctx.textAlign="center";ctx.fillStyle=c2.color;ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=8;ctx.fillText(c2.name.toUpperCase(),q[0],q[1]);ctx.shadowBlur=0;}
+  ctx.globalAlpha=1;
+  /* star names when zoomed in */
+  var showName=cam.s>=0.85, showDesc=cam.s>=1.7, boxes=[];
+  if(showName||hover){
+    var vis=stars.filter(function(s){if(!s.on&&s!==hover)return false;var p=toScreen(s.x,s.y);return p[0]>-60&&p[0]<W+60&&p[1]>-30&&p[1]<H+30});
+    vis.sort(function(a,b){return (b===hover||b===sel)-(a===hover||a===sel)||b.size-a.size});
+    vis.forEach(function(s){
+      var force=s===hover||s===sel; if(!showName&&!force)return;
+      var p=toScreen(s.x,s.y),full=showDesc||force, nameF="700 "+(full?14:12.5)+"px system-ui,-apple-system,Segoe UI,sans-serif",descF="400 12.5px system-ui,-apple-system,Segoe UI,sans-serif";
+      ctx.font=nameF;var nw=ctx.measureText(s.name).width,lines=full?wrapText(s.desc,190,descF):[];
+      ctx.font=descF;var dw=0;lines.forEach(function(l){dw=Math.max(dw,ctx.measureText(l).width)});
+      var bw=Math.max(nw,dw)+16,bh=(full?22+lines.length*16:20),bx=p[0]-bw/2,by=p[1]+12;
+      var hit=boxes.some(function(r){return bx<r[0]+r[2]&&bx+bw>r[0]&&by<r[1]+r[3]&&by+bh>r[1]});
+      if(hit&&!force)return;boxes.push([bx,by,bw,bh,s]);
+      if(full){ctx.fillStyle="rgba(8,14,30,.82)";ctx.strokeStyle=hexA(petById[s.home].color,0.6);ctx.lineWidth=1;rr(bx,by,bw,bh,8);ctx.fill();ctx.stroke()}
+      ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font=nameF;ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=full?0:6;
+      ctx.fillText(s.name,p[0],by+15);ctx.shadowBlur=0;ctx.fillStyle="#E76F51";ctx.fillRect(p[0]-nw/2,by+18,nw,1.5);
+      if(full){ctx.font=descF;ctx.fillStyle="#c3d0e2";lines.forEach(function(l,n){ctx.fillText(l,p[0],by+32+n*16)})}
+    });
+  }
+  syncLinks(boxes);
+  requestAnimationFrame(draw);
+}
+var linkBox=document.getElementById("pgLinks"),pool=[];
+function syncLinks(boxes){
+  for(var i=0;i<boxes.length;i++){var b=boxes[i],s=b[4],a=pool[i];
+    if(!a){a=document.createElement("a");linkBox.appendChild(a);pool.push(a)}
+    if(a._s!==s){a._s=s;a.href=s.url;a.setAttribute("aria-label","Visit "+s.name);a.title="Visit "+s.name;
+      if(s.url.indexOf("http")===0){a.target="_blank";a.rel="noopener noreferrer"}else{a.removeAttribute("target");a.removeAttribute("rel")}}
+    a.style.display="block";a.style.left=b[0]+"px";a.style.top=b[1]+"px";a.style.width=b[2]+"px";a.style.height=b[3]+"px";}
+  for(var j=boxes.length;j<pool.length;j++)if(pool[j].style.display!=="none"){pool[j].style.display="none";pool[j]._s=null}
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+/* ===== Filters ===== */
+var fPet="",fNeeds={},fText="";
+function petOn(id){return !fPet||id===fPet||id==="all"}
+function apply(doFit){
+  var words=fText.toLowerCase().split(/\s+/).filter(Boolean),needList=Object.keys(fNeeds);
+  stars.forEach(function(s){
+    var ok=true;
+    if(fPet&&s.pets.indexOf(fPet)<0&&s.pets.indexOf("all")<0)ok=false;
+    if(ok&&needList.length&&!needList.some(function(n){return s.needs.indexOf(n)>=0}))ok=false;
+    if(ok&&words.length&&!words.every(function(w){return s.hay.indexOf(w)>=0||s.hay.indexOf(w.replace(/s$/,""))>=0}))ok=false;
+    s.on=ok;});
+  var on=stars.filter(function(s){return s.on});
+  document.getElementById("pgCount").textContent=on.length===stars.length?stars.length+" stars in the galaxy":on.length+" of "+stars.length+" stars lit";
+  renderList(on);
+  if(doFit)fit(on.length?on:stars);
+}
+function chip(label,color){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML=(color?'<span class="dot" style="background:'+color+';color:'+color+'"></span>':"")+label;return b}
+var petRow=document.getElementById("pgPets"),needRow=document.getElementById("pgCats");
+PETS.forEach(function(p){if(p.id==="all")return;var b=chip(p.name,p.color);b.dataset.id=p.id;
+  b.onclick=function(){fPet=fPet===p.id?"":p.id;[].forEach.call(petRow.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.dataset.id===fPet)});closeCard();apply(true)};petRow.appendChild(b)});
+NEEDS.forEach(function(n){var b=chip(n.name);b.onclick=function(){if(fNeeds[n.id])delete fNeeds[n.id];else fNeeds[n.id]=1;b.classList.toggle("on",!!fNeeds[n.id]);closeCard();apply(true)};needRow.appendChild(b)});
+var sIn=document.getElementById("pgSearch"),tmr;
+sIn.addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(function(){fText=sIn.value.trim();closeCard();apply(true)},250)});
+document.getElementById("pgClear").onclick=function(){fPet="";fNeeds={};fText="";sIn.value="";[].forEach.call(document.querySelectorAll(".pg-tools .chip"),function(c){c.classList.remove("on")});closeCard();apply(true)};
+
+/* ===== List under the map ===== */
+var listEl=document.getElementById("pgItems"),moreBtn=document.getElementById("pgMore"),listLimit=24,lastList=[];
+function domainOf(s){return s.url.indexOf("http")===0?s.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):"bringpethome.com"}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderList(on){lastList=on;var filtered=on.length!==stars.length;
+  document.getElementById("pgListTitle").textContent=filtered?on.length+" matching websites":"All "+stars.length+" websites in the galaxy";
+  if(!on.length){listEl.innerHTML='<div class="pg-empty">No stars match yet. Try fewer filters, or a different word like "vet" or "adopt".</div>';moreBtn.style.display="none";return}
+  listEl.innerHTML=on.slice(0,listLimit).map(function(s){var ext=s.url.indexOf("http")===0;return '<div class="pg-item"><a class="nm" href="'+esc(s.url)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span class="dot" style="background:'+petById[s.home].color+'"></span>'+esc(s.name)+'</a><span>'+esc(s.desc)+'</span><span class="url">'+esc(domainOf(s))+'</span><button type="button" class="find" data-i="'+s.i+'">Show in galaxy</button></div>'}).join("");
+  moreBtn.style.display=on.length>listLimit?"inline-flex":"none";moreBtn.textContent="Show all "+on.length;
+}
+moreBtn.onclick=function(){listLimit=9999;renderList(lastList)};
+listEl.addEventListener("click",function(e){var b=e.target.closest(".find");if(!b)return;var s=stars[+b.dataset.i];
+  stage.scrollIntoView({behavior:"smooth",block:"center"});openCard(s);fly(s.x,s.y,2.6)});
+
+/* ===== Info card ===== */
+var card=document.getElementById("pgCard");
+function openCard(s){sel=s;document.getElementById("pgCName").textContent=s.name;
+  var de=document.getElementById("pgCDom");de.textContent=domainOf(s);de.href=s.url;document.getElementById("pgCDesc").textContent=s.desc;
+  document.getElementById("pgCTags").innerHTML=s.pets.map(function(p){return '<span class="tag" style="color:'+petById[p].color+'">'+petById[p].name+'</span>'}).join("")+s.needs.map(function(n){return '<span class="tag">'+needById[n].name+'</span>'}).join("");
+  var go=document.getElementById("pgCGo");go.href=s.url;
+  if(s.url.indexOf("http")===0){go.target="_blank";go.textContent="Visit this website"}else{go.removeAttribute("target");go.textContent="Open the free kit"}
+  card.classList.add("show");hideHint();}
+function closeCard(){sel=null;card.classList.remove("show")}
+document.getElementById("pgCardX").onclick=closeCard;
+
+/* ===== Mouse, touch, keys ===== */
+var ptrs={},dragged=false,last=null,pinch=null;
+function starAt(x,y){var best=null,bd=1e9;stars.forEach(function(s){if(!s.on)return;var p=toScreen(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=s}});return bd<Math.max(16,10*cam.s)?best:null}
+function local(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function zoomAt(f,x,y){var w=toWorld(x,y);cam.s=clampS(cam.s*f);var w2=toWorld(x,y);cam.x+=w[0]-w2[0];cam.y+=w[1]-w2[1]}
+var hintEl=document.getElementById("pgHint");function hideHint(){hintEl.style.opacity="0"}
+cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=local(e);anim=null;dragged=false;last=local(e);
+  var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+cv.addEventListener("pointermove",function(e){var p=local(e);
+  if(!ptrs[e.pointerId]){hover=starAt(p[0],p[1]);cv.style.cursor=hover?"pointer":"grab";return}
+  ptrs[e.pointerId]=p;var ids=Object.keys(ptrs);
+  if(ids.length===2&&pinch){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;dragged=true;hideHint();return}
+  var dx=p[0]-last[0],dy=p[1]-last[1];if(Math.abs(dx)+Math.abs(dy)>3||dragged){dragged=true;cv.classList.add("dragging");cam.x-=dx/cam.s;cam.y-=dy/cam.s;last=p;hideHint()}});
+function up(e){var p=local(e);delete ptrs[e.pointerId];cv.classList.remove("dragging");
+  if(Object.keys(ptrs).length<2)pinch=null;
+  if(!dragged&&!Object.keys(ptrs).length){var s=starAt(p[0],p[1]);if(s){openCard(s);if(cam.s<1.2)fly(s.x,s.y,1.9)}else closeCard()}
+  last=Object.keys(ptrs).length?ptrs[Object.keys(ptrs)[0]]:null;}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",function(e){delete ptrs[e.pointerId];pinch=null});
+cv.addEventListener("pointerleave",function(){if(!Object.keys(ptrs).length)hover=null});
+stage.addEventListener("wheel",function(e){e.preventDefault();anim=null;var p=local(e);zoomAt(Math.exp(-e.deltaY*0.0015),p[0],p[1]);hideHint()},{passive:false});
+document.getElementById("pgIn").onclick=function(){fly(cam.x,cam.y,clampS(cam.s*1.8))};
+document.getElementById("pgOut").onclick=function(){fly(cam.x,cam.y,clampS(cam.s/1.8))};
+document.getElementById("pgHome").onclick=function(){closeCard();fit(stars)};
+cv.tabIndex=0;cv.addEventListener("keydown",function(e){var m=60/cam.s;
+  if(e.key==="ArrowLeft")cam.x-=m;else if(e.key==="ArrowRight")cam.x+=m;else if(e.key==="ArrowUp")cam.y-=m;else if(e.key==="ArrowDown")cam.y+=m;
+  else if(e.key==="+"||e.key==="=")fly(cam.x,cam.y,clampS(cam.s*1.5));else if(e.key==="-")fly(cam.x,cam.y,clampS(cam.s/1.5));else return;e.preventDefault()});
+
+window.addEventListener("resize",resize);
+resize();
+/* open a filter from the web address, like galaxy.html?pet=cat or ?q=poison */
+var qs=new URLSearchParams(location.search);
+if(qs.get("pet")&&petById[qs.get("pet")]){fPet=qs.get("pet");[].forEach.call(petRow.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.dataset.id===fPet)})}
+if(qs.get("q")){fText=qs.get("q");sIn.value=fText}
+fit(stars,true);apply(!!(fPet||fText));
+requestAnimationFrame(draw);
+})();
+</script>
+
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><h4>Lost Pet Kit</h4><p>Free emergency kits for missing and found pets. Flyers, posts, shelter contacts and a checklist in about a minute.</p></div>
+<div><h4>Get help</h4><ul><li><a href="lost.html">I lost a pet</a></li><li><a href="found.html">I found a pet</a></li><li><a href="first-24-hours.html">First 24 hours</a></li><li><a href="scam-safety.html">Scam safety</a></li><li><a href="states.html">Help by state</a></li><li><a href="home-safe.html">Home Safe stories</a></li></ul></div>
+<div><h4>Be prepared</h4><ul><li><a href="prepare.html">Pet Safety Score</a></li><li><a href="vacation.html">Pet sitter sheet</a></li><li><a href="microchip.html">Microchip help</a></li><li><a href="gps-vs-microchip.html">GPS vs microchip</a></li><li><a href="id-card.html">Pet ID wallet cards</a></li><li><a href="escape-artists.html">Escape artists</a></li></ul></div>
+<div><h4>About</h4><ul><li><a href="galaxy.html">The Pet Galaxy</a></li><li><a href="partners.html">For shelters and businesses</a></li><li><a href="about.html">About and contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+</div>
+<p class="disclose">Lost Pet Kit is free for every pet owner. Some links on our "be prepared" pages are affiliate links. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. We never place ads or affiliate links on emergency kits or flyers. Information here is general guidance, not veterinary or legal advice. &copy; <span data-year></span> Lost Pet Kit.</p>
+</div></footer>
+<script src="js/config.js?v=202612191200"></script><script src="js/common.js?v=202612191200"></script>
+</body>
+</html>
