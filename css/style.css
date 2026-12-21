@@ -253,3 +253,14 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);borde
   .ds-bot{font-size:24px;margin-top:30px;color:#333}
   @page{size:letter;margin:.5in}
 }
+
+/* article extras (Dec 2026) */
+.hero-img{margin:14px 0 18px}
+.hero-img img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.radius{display:grid;gap:10px;margin:14px 0}
+.radius .r{border-radius:12px;padding:14px 16px;color:#fff}
+.radius .r b{display:block;font-size:1.05rem;margin-bottom:2px}
+.radius .r1{background:var(--teal)} .radius .r2{background:var(--navy)} .radius .r3{background:var(--coral)}
+.faq{border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;color:var(--navy);padding:14px 0;list-style-position:outside}
+.faq p{margin:0 0 14px}
